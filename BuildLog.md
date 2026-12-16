@@ -2,3 +2,4 @@
 - build `v1.3.11-beta2`
 - build `v1.3.13-beta1`
 - build `2026-12-16`
+- build `2026-12-16-retry`
