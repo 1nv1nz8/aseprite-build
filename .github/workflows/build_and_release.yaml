@@ -87,7 +87,16 @@ jobs:
           curl -L --retry 3 -o skia.zip https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip
           mkdir -p skia
           7z x skia.zip -oskia -y
-      - uses: aseprite/get-ninja@main
+      - name: Ensure Ninja
+        shell: bash
+        run: |
+          if ! command -v ninja >/dev/null 2>&1; then
+            curl -L --retry 3 -o ninja.zip https://github.com/ninja-build/ninja/releases/download/v1.12.0/ninja-win.zip
+            mkdir -p "$HOME/.local/bin"
+            out=$(cygpath -w "$HOME/.local/bin")
+            7z x ninja.zip "-o$out" -y
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
       - uses: ilammy/msvc-dev-cmd@v1.13.0
         if: runner.os == 'Windows'
       - name: Generating Makefiles
